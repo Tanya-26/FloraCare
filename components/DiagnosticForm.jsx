@@ -2,43 +2,30 @@ import React from 'react';
 
 export default function DiagnosticForm() {
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm border max-w-2xl mx-auto mt-8">
-      <h2 className="text-xl font-bold mb-4 text-gray-800">New Plant Diagnostic</h2>
-      <form className="space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Plant Name</label>
-          <input 
-            type="text" 
-            placeholder="e.g., Fiddle Leaf Fig" 
-            className="w-full border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500"
-          />
-        </div>
-        
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Upload Photo</label>
-          <input 
-            type="file" 
-            accept="image/*"
-            className="w-full border border-gray-300 rounded-md p-2 text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
-          />
-        </div>
+    <div className="card shadow-sm border-0 mt-4 max-w-2xl mx-auto" style={{ maxWidth: '600px' }}>
+      <div className="card-body p-4">
+        <h4 className="card-title text-success mb-4">New Plant Diagnostic</h4>
+        <form>
+          <div className="mb-3">
+            <label className="form-label fw-bold">Plant Name</label>
+            <input type="text" className="form-control" placeholder="e.g., Fiddle Leaf Fig" />
+          </div>
+          
+          <div className="mb-3">
+            <label className="form-label fw-bold">Upload Photo</label>
+            <input type="file" className="form-control" accept="image/*" />
+          </div>
 
-        <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Symptoms</label>
-          <textarea 
-            rows="3"
-            placeholder="e.g., yellowing leaves, brown spots, drooping..."
-            className="w-full border border-gray-300 rounded-md p-2 focus:ring-green-500 focus:border-green-500"
-          ></textarea>
-        </div>
+          <div className="mb-4">
+            <label className="form-label fw-bold">Symptoms</label>
+            <textarea className="form-control" rows="3" placeholder="e.g., yellowing leaves, brown spots..."></textarea>
+          </div>
 
-        <button 
-          type="submit" 
-          className="w-full bg-green-600 text-white font-bold py-2 px-4 rounded-md hover:bg-green-700 transition-colors"
-        >
-          Submit for Analysis
-        </button>
-      </form>
+          <button type="submit" className="btn btn-success w-100 fw-bold">
+            Submit for Analysis
+          </button>
+        </form>
+      </div>
     </div>
   );
 }
