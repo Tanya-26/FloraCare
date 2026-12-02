@@ -1,10 +1,14 @@
+import React from 'react';
+
 export default function DashboardLayout({ children }) {
   return (
-    <div className="min-h-screen bg-gray-50">
-      <nav className="bg-green-600 p-4 text-white font-bold text-xl shadow-md">
-        Greenhouse Dashboard
+    <div className="bg-light min-vh-100">
+      <nav className="navbar navbar-dark bg-success shadow-sm mb-4">
+        <div className="container">
+          <span className="navbar-brand mb-0 h1 fw-bold">FloraCare Dashboard</span>
+        </div>
       </nav>
-      <main className="p-6 max-w-7xl mx-auto">
+      <main className="container pb-5">
         {children}
       </main>
     </div>

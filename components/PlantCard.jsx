@@ -1,11 +1,16 @@
+import React from 'react';
+
 export default function PlantCard() {
   return (
-    <div className="bg-white border rounded-lg p-4 shadow-sm">
-      <div className="h-40 bg-gray-200 rounded-md mb-4 flex items-center justify-center text-gray-500">
-        [Plant Image Placeholder]
+    <div className="card h-100 shadow-sm border-0">
+      <div className="bg-secondary bg-opacity-10 rounded-top d-flex align-items-center justify-content-center text-muted" style={{ height: '180px' }}>
+        [Plant Image]
       </div>
-      <h3 className="font-semibold text-lg text-gray-800">Monstera Deliciosa</h3>
-      <p className="text-sm text-gray-600">Status: Healthy</p>
+      <div className="card-body">
+        <h5 className="card-title text-dark">Monstera Deliciosa</h5>
+        <p className="card-text text-muted small">Status: Healthy</p>
+        <button className="btn btn-sm btn-success w-100">View Care Schedule</button>
+      </div>
     </div>
   );
 }
