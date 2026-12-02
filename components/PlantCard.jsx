@@ -1,15 +1,22 @@
-import React from 'react';
-
-export default function PlantCard() {
+export default function PlantCard({ plant }) {
   return (
-    <div className="card h-100 shadow-sm border-0">
-      <div className="bg-secondary bg-opacity-10 rounded-top d-flex align-items-center justify-content-center text-muted" style={{ height: '180px' }}>
-        [Plant Image]
-      </div>
+    <div className="card h-100 shadow-sm border-0 overflow-hidden">
+      <img 
+        src={plant.imageUrl} 
+        alt={plant.name} 
+        className="card-img-top"
+        style={{ height: '220px', objectFit: 'cover' }}
+      />
       <div className="card-body">
-        <h5 className="card-title text-dark">Monstera Deliciosa</h5>
-        <p className="card-text text-muted small">Status: Healthy</p>
-        <button className="btn btn-sm btn-success w-100">View Care Schedule</button>
+        <div className="d-flex justify-content-between align-items-start mb-2">
+          <h5 className="card-title text-dark mb-0">{plant.name}</h5>
+          <span className={`badge ${plant.status === 'Healthy' ? 'bg-success text-white' : 'bg-warning text-dark'}`}>
+            {plant.status}
+          </span>
+        </div>
+        <button className="btn btn-sm btn-outline-success w-100 mt-3">
+          View Care Schedule
+        </button>
       </div>
     </div>
   );

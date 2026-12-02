@@ -1,14 +1,34 @@
-import React, { createContext, useReducer } from 'react';
-
-// 1. Initial State
+import { useReducer } from 'react';
+import monsteraImage from "../assets/monstera deliciosa.png";
+import { PlantContext } from './PlantContext.js';
+// 1. Initial State with Real Plant Data
 const initialState = {
-  plants: [],
+  plants: [
+    { 
+      id: 1, 
+      name: 'Monstera Deliciosa', 
+      status: 'Healthy', 
+      imageUrl: monsteraImage
+    },
+    { 
+      id: 2, 
+      name: 'Fiddle Leaf Fig', 
+      status: 'Needs Water', 
+      imageUrl: 'https://images.unsplash.com/photo-1597055905691-9ebfc96e5229?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60' 
+    },
+    { 
+      id: 3, 
+      name: 'Snake Plant', 
+      status: 'Healthy', 
+      imageUrl: 'https://images.unsplash.com/photo-1593482892290-f54927ae2b7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60' 
+    }
+  ],
   diagnostics: [],
   loading: false,
   error: null
 };
 
-// 2. Reducer Function
+// ... (keep your existing plantReducer, PlantContext, and PlantProvider code exactly the same)
 function plantReducer(state, action) {
   switch (action.type) {
     case 'SET_LOADING':
@@ -24,11 +44,7 @@ function plantReducer(state, action) {
   }
 }
 
-// 3. Create Context
-export const PlantContext = createContext();
-
-// 4. Provider Component
-export function PlantProvider({ children }) {
+export default function PlantProvider({ children }) {
   const [state, dispatch] = useReducer(plantReducer, initialState);
 
   return (

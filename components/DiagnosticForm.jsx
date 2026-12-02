@@ -1,5 +1,3 @@
-import React from 'react';
-
 export default function DiagnosticForm() {
   return (
     <div className="card shadow-sm border-0 mt-4 max-w-2xl mx-auto" style={{ maxWidth: '600px' }}>
