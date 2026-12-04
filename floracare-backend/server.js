@@ -1,24 +1,23 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import connectDB from './config/db.js';
 
-// Initialize environment variables
+// Initialize environment variables and connect to DB
 dotenv.config();
+connectDB();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Custom Middleware
-app.use(cors()); // Allows your React app on port 5173 to fetch data
-app.use(express.json()); // Parses incoming JSON data
-app.use('/uploads', express.static('uploads')); // Serves uploaded plant photos statically
+app.use(cors());
+app.use(express.json());
+app.use('/uploads', express.static('uploads'));
 
-// Basic Health Check Endpoint
 app.get('/api/health', (req, res) => {
-  res.status(200).json({ status: 'success', message: 'FloraCare API is running smoothly!' });
+  res.status(200).json({ status: 'success', message: 'API is running!' });
 });
 
-// Start the server
 app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server running on http://localhost:${PORT}`);
 });
