@@ -1,4 +1,5 @@
-import { useReducer } from 'react';
+import axios from 'axios';
+import { useEffect, useReducer } from 'react';
 import monsteraImage from "../assets/monstera deliciosa.png";
 import { PlantContext } from './PlantContext.js';
 // 1. Initial State with Real Plant Data
@@ -46,7 +47,19 @@ function plantReducer(state, action) {
 
 export default function PlantProvider({ children }) {
   const [state, dispatch] = useReducer(plantReducer, initialState);
+  useEffect(() => {
+    const fetchPlants = async () => {
+      dispatch({ type: 'SET_LOADING' });
+      try {
+        const response = await axios.get('http://localhost:5000/api/plants');
+        dispatch({ type: 'SET_PLANTS', payload: response.data });
+      } catch (error) {
+        console.error('Error fetching plants:', error);
+      }
+    };
 
+    fetchPlants();
+  }, []);
   return (
     <PlantContext.Provider value={{ state, dispatch }}>
       {children}
