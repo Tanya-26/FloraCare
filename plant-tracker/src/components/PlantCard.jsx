@@ -1,23 +1,35 @@
+import monsteraImage from '../assets/monstera deliciosa.png';
+
 export default function PlantCard({ plant }) {
+  const isHealthy = plant.status === 'Healthy';
+
   return (
-    <div className="card h-100 shadow-sm border-0 overflow-hidden">
-      <img 
-        src={plant.imageUrl} 
-        alt={plant.name} 
-        className="card-img-top"
-        style={{ height: '220px', objectFit: 'cover' }}
-      />
-      <div className="card-body">
-        <div className="d-flex justify-content-between align-items-start mb-2">
-          <h5 className="card-title text-dark mb-0">{plant.name}</h5>
-          <span className={`badge ${plant.status === 'Healthy' ? 'bg-success text-white' : 'bg-warning text-dark'}`}>
-            {plant.status}
-          </span>
+    <article className="plant-card">
+      <div className="plant-card__image">
+        <img
+          src={plant.imageUrl || monsteraImage}
+          alt={plant.name}
+          onError={(event) => {
+            event.currentTarget.src = monsteraImage;
+          }}
+        />
+        <span className={`plant-status ${isHealthy ? 'plant-status--healthy' : 'plant-status--care'}`}>
+          <span className="plant-status__dot" />{plant.status || 'Needs attention'}
+        </span>
+      </div>
+      <div className="plant-card__body">
+        <div className="plant-card__title-row">
+          <div>
+            <span className="plant-card__kicker">YOUR PLANT</span>
+            <h3>{plant.name}</h3>
+          </div>
+          <span className="plant-card__leaf" aria-hidden="true">✿</span>
         </div>
-        <button className="btn btn-sm btn-outline-success w-100 mt-3">
-          View Care Schedule
+        <p>{isHealthy ? 'Looking lovely. Keep up your care routine.' : 'A little extra attention can make all the difference.'}</p>
+        <button className="plant-card__link" type="button">
+          View care schedule <span aria-hidden="true">→</span>
         </button>
       </div>
-    </div>
+    </article>
   );
 }
