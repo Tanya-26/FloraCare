@@ -1,10 +1,53 @@
+import { useContext } from 'react';
+import axios from 'axios';
+import { PlantContext } from '../context/PlantContext';
 import monsteraImage from '../assets/monstera deliciosa.png';
 
 export default function PlantCard({ plant }) {
+  const { dispatch } = useContext(PlantContext);
   const isHealthy = plant.status === 'Healthy';
 
+  const handleDelete = async () => {
+    if (window.confirm(`Are you sure you want to delete ${plant.name}?`)) {
+      try {
+        await axios.delete(`http://localhost:5000/api/plants/${plant._id}`);
+        dispatch({ type: 'REMOVE_PLANT', payload: plant._id });
+      } catch (error) {
+        console.error('Error deleting plant:', error);
+      }
+    }
+  };
+
   return (
-    <article className="plant-card">
+    <article className="plant-card" style={{ position: 'relative' }}>
+      {/* Delete Button */}
+      <button 
+        onClick={handleDelete}
+        title="Delete Plant"
+        aria-label={`Delete ${plant.name}`}
+        style={{
+          position: 'absolute',
+          top: '10px',
+          right: '10px',
+          zIndex: 10,
+          background: 'rgba(220, 53, 69, 0.9)',
+          color: 'white',
+          border: 'none',
+          borderRadius: '50%',
+          width: '30px',
+          height: '30px',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: '18px',
+          fontWeight: 'bold',
+          lineHeight: '1'
+        }}
+      >
+        ×
+      </button>
+
       <div className="plant-card__image">
         <img
           src={plant.imageUrl || monsteraImage}

@@ -1,4 +1,50 @@
+import axios from 'axios';
+import { useState } from 'react';
+
 export default function DiagnosticForm() {
+  const [plantName, setPlantName] = useState('');
+  const [symptoms, setSymptoms] = useState('');
+  const [photo, setPhoto] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState('');
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handlePhotoChange = (event) => {
+    const file = event.target.files?.[0] || null;
+    setPhoto(file);
+    setPhotoPreview(file ? URL.createObjectURL(file) : '');
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    setError('');
+    setResult(null);
+
+    if (!photo) {
+      setError('Please add a clear photo of the plant leaf.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', photo);
+    formData.append('plantName', plantName);
+    formData.append('symptoms', symptoms);
+
+    setLoading(true);
+    try {
+      const response = await axios.post('http://localhost:5001/api/predict', formData);
+      setResult(response.data);
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.error ||
+        'The diagnosis service is unavailable. Make sure the PlantCare AI server is running.'
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="diagnostic-page">
       <section className="page-intro">
@@ -17,10 +63,17 @@ export default function DiagnosticForm() {
             <span className="diagnostic-card__icon" aria-hidden="true">✿</span>
           </div>
 
-          <form className="diagnostic-form">
+          <form className="diagnostic-form" onSubmit={handleSubmit}>
             <div className="form-field">
               <label htmlFor="plant-name">Plant name</label>
-              <input id="plant-name" type="text" className="form-control" placeholder="e.g., Fiddle-leaf fig" />
+              <input
+                id="plant-name"
+                type="text"
+                className="form-control"
+                placeholder="e.g., Fiddle-leaf fig"
+                value={plantName}
+                onChange={(event) => setPlantName(event.target.value)}
+              />
             </div>
 
             <div className="form-field">
@@ -28,17 +81,57 @@ export default function DiagnosticForm() {
               <div className="upload-area">
                 <span className="upload-area__icon" aria-hidden="true">↑</span>
                 <div><strong>Choose a photo</strong><span>Clear photos of the leaves work best</span></div>
-                <input id="plant-photo" type="file" accept="image/*" />
+                <input
+                  id="plant-photo"
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoChange}
+                />
               </div>
+              {photoPreview && (
+                <div className="photo-preview">
+                  <img src={photoPreview} alt="Selected plant leaf preview" />
+                  <span>{photo?.name}</span>
+                </div>
+              )}
             </div>
 
             <div className="form-field">
               <label htmlFor="symptoms">What are you noticing?</label>
-              <textarea id="symptoms" className="form-control" rows="4" placeholder="Yellowing leaves, brown spots, drooping..."></textarea>
+              <textarea
+                id="symptoms"
+                className="form-control"
+                rows="4"
+                placeholder="Yellowing leaves, brown spots, drooping..."
+                value={symptoms}
+                onChange={(event) => setSymptoms(event.target.value)}
+              ></textarea>
             </div>
 
-            <button type="submit" className="button button--primary diagnostic-submit">
-              Continue <span aria-hidden="true">→</span>
+            {error && <div className="diagnostic-error" role="alert">{error}</div>}
+
+            {result && (
+              <div className={`diagnosis-result diagnosis-result--${result.status.toLowerCase()}`}>
+                <div className="diagnosis-result__heading">
+                  <div>
+                    <span>AI DIAGNOSIS</span>
+                    <h3>{result.disease}</h3>
+                  </div>
+                  <strong>{Math.round(result.confidence)}%</strong>
+                </div>
+                <p><strong>{result.plant}</strong> · {result.status}</p>
+                {result.description && <p>{result.description}</p>}
+                {result.treatment && (
+                  <div className="diagnosis-result__care">
+                    <span>Suggested care</span>
+                    <p>{result.treatment}</p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <button type="submit" className="button button--primary diagnostic-submit" disabled={loading}>
+              {loading ? 'Analyzing leaf...' : 'Analyze plant'} <span aria-hidden="true">→</span>
             </button>
             <p className="form-note">Your plant’s story matters. Share only what you know so far.</p>
           </form>

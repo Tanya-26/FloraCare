@@ -1,4 +1,4 @@
-import React, { useState, useContext } from 'react';
+import { useState, useContext } from 'react';
 import axios from 'axios';
 import { PlantContext } from '../context/PlantContext';
 
@@ -9,22 +9,44 @@ export default function AddPlantModal({ show, onClose }) {
     status: 'Healthy',
     waterFrequencyDays: 7
   });
+  
+  // State to hold the selected image file
+  const [imageFile, setImageFile] = useState(null);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Handler for the file input
+  const handleFileChange = (e) => {
+    setImageFile(e.target.files[0]);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // 1. Construct FormData to handle the file upload and text data together
+    const submitData = new FormData();
+    submitData.append('name', formData.name);
+    submitData.append('status', formData.status);
+    submitData.append('waterFrequencyDays', formData.waterFrequencyDays);
+    
+    if (imageFile) {
+      submitData.append('image', imageFile);
+    }
+
     try {
-      // 1. Send POST request to your Express backend
-      const response = await axios.post('http://localhost:5000/api/plants', formData);
+      // 2. Send POST request with multipart/form-data headers
+      const response = await axios.post('http://localhost:5000/api/plants', submitData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
       
-      // 2. Update global state with the new plant
+      // 3. Update global state with the new plant
       dispatch({ type: 'ADD_PLANT', payload: response.data });
       
-      // 3. Reset form and close modal
+      // 4. Reset form and close modal
       setFormData({ name: '', status: 'Healthy', waterFrequencyDays: 7 });
+      setImageFile(null); // Clear the file state
       onClose();
     } catch (error) {
       console.error('Error adding plant:', error);
@@ -79,6 +101,16 @@ export default function AddPlantModal({ show, onClose }) {
                   onChange={handleChange} 
                   min="1" 
                   required 
+                />
+              </div>
+              {/* New File Input for Image Upload */}
+              <div className="mb-3">
+                <label className="form-label fw-bold">Upload Plant Photo</label>
+                <input 
+                  type="file" 
+                  className="form-control" 
+                  accept="image/*" 
+                  onChange={handleFileChange} 
                 />
               </div>
             </div>

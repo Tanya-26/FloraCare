@@ -1,8 +1,19 @@
 import express from 'express';
 import Plant from '../models/Plant.js';
-
+import multer from 'multer';
+import path from 'path';
 const router = express.Router();
 
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, 'uploads/'); 
+  },
+  filename: (req, file, cb) => {
+    // Give the image a unique name using the current timestamp
+    cb(null, Date.now() + path.extname(file.originalname));
+  }
+});
+const upload = multer({ storage });
 // GET: Fetch all plants
 router.get('/', async (req, res) => {
   try {
@@ -14,8 +25,18 @@ router.get('/', async (req, res) => {
 });
 
 // POST: Add a new plant
-router.post('/', async (req, res) => {
+router.post('/', upload.single('image'), async (req, res) => {
   try {
+    const plantData = {
+      name: req.body.name,
+      status: req.body.status,
+      waterFrequencyDays: req.body.waterFrequencyDays
+    };
+
+    // If an image was uploaded, construct its URL
+    if (req.file) {
+      plantData.imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    }
     const newPlant = new Plant(req.body);
     const savedPlant = await newPlant.save();
     res.status(201).json(savedPlant);

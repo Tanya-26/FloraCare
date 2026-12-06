@@ -732,6 +732,99 @@
   margin-top: 1px;
 }
 
+.diagnostic-submit:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+.diagnostic-error {
+  padding: 11px 13px;
+  border: 1px solid #eccfca;
+  border-radius: 10px;
+  color: #8a5147;
+  background: #fff7f5;
+  font-size: 12px;
+}
+
+.photo-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #748076;
+  font-size: 11px;
+}
+
+.photo-preview img {
+  width: 58px;
+  height: 58px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.diagnosis-result {
+  padding: 16px;
+  border: 1px solid #dce8d8;
+  border-radius: 12px;
+  background: #f4f8f1;
+}
+
+.diagnosis-result--diseased {
+  border-color: #eadbc3;
+  background: #fbf8f1;
+}
+
+.diagnosis-result--unknown {
+  border-color: #dde2dd;
+  background: #f7f8f6;
+}
+
+.diagnosis-result__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diagnosis-result__heading span,
+.diagnosis-result__care span {
+  color: #7f907e;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.diagnosis-result__heading h3 {
+  margin: 4px 0 0;
+  color: var(--green-900);
+  font-family: var(--serif);
+  font-size: 17px;
+}
+
+.diagnosis-result__heading strong {
+  color: var(--green-700);
+  font-size: 20px;
+}
+
+.diagnosis-result > p {
+  margin: 9px 0 0;
+  color: #6f7b71;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.diagnosis-result__care {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(91, 112, 94, .12);
+}
+
+.diagnosis-result__care p {
+  margin: 5px 0 0;
+  color: #59675d;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
 .form-note {
   margin-top: -10px;
   color: #929d93;
