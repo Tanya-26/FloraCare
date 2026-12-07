@@ -37,6 +37,19 @@
   text-decoration: none;
 }
 
+.brand-lockup {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.brand-tagline {
+  padding-left: 48px;
+  color: #849087;
+  font-size: 9px;
+  letter-spacing: .15px;
+}
+
 .brand__mark {
   width: 38px;
   height: 38px;
@@ -125,17 +138,82 @@
 .site-footer {
   width: min(1120px, calc(100% - 64px));
   margin: 0 auto;
-  padding: 22px 0 30px;
+  padding: 34px 0 24px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer__main {
+  padding-bottom: 30px;
   display: flex;
   justify-content: space-between;
-  border-top: 1px solid var(--line);
+  gap: 48px;
+}
+
+.site-footer__brand {
+  max-width: 350px;
+}
+
+.site-footer__brand .brand__mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+}
+
+.site-footer__brand .brand__mark svg {
+  width: 21px;
+  height: 21px;
+}
+
+.site-footer__brand p,
+.site-footer__cta p {
+  margin: 13px 0 0;
   color: #849087;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.site-footer__links {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+}
+
+.site-footer__heading {
+  color: var(--green-900);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.site-footer__links a {
+  color: #748076;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.site-footer__links a:hover,
+.site-footer__links a.active {
+  color: var(--green-800);
+}
+
+.site-footer__cta {
+  max-width: 260px;
+}
+
+.site-footer__cta .button {
+  min-height: 40px;
+  margin-top: 15px;
+  padding: 0 14px;
   font-size: 12px;
 }
 
-.site-footer span:first-child {
-  color: var(--green-800);
-  font-weight: 700;
+.site-footer__bottom {
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  color: #849087;
+  font-size: 10px;
 }
 
 .garden-hero {
@@ -961,6 +1039,11 @@
     font-size: 17px;
   }
 
+  .brand-tagline {
+    padding-left: 42px;
+    font-size: 8px;
+  }
+
   .brand__mark {
     width: 34px;
     height: 34px;
@@ -1080,8 +1163,27 @@
   }
 
   .site-footer {
-    padding: 18px 0 24px;
-    font-size: 10px;
+    padding: 25px 0 20px;
+  }
+
+  .site-footer__main {
+    padding-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .site-footer__brand {
+    max-width: none;
+    flex-basis: 100%;
+  }
+
+  .site-footer__cta {
+    max-width: 100%;
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    gap: 6px;
   }
 
   .page-intro {
