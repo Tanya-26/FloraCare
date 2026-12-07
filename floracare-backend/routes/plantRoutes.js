@@ -2,11 +2,12 @@ import express from 'express';
 import Plant from '../models/Plant.js';
 import multer from 'multer';
 import path from 'path';
+import { uploadDirectory } from '../config/uploads.js';
 const router = express.Router();
 
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, 'uploads/'); 
+    cb(null, uploadDirectory);
   },
   filename: (req, file, cb) => {
     // Give the image a unique name using the current timestamp
@@ -37,7 +38,7 @@ router.post('/', upload.single('image'), async (req, res) => {
     if (req.file) {
       plantData.imageUrl = `http://localhost:5000/uploads/${req.file.filename}`;
     }
-    const newPlant = new Plant(req.body);
+    const newPlant = new Plant(plantData);
     const savedPlant = await newPlant.save();
     res.status(201).json(savedPlant);
   } catch (error) {
