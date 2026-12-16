@@ -1,5 +1,6 @@
 import { useContext } from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 import { PlantContext } from '../context/PlantContext';
 import monsteraImage from '../assets/monstera deliciosa.png';
 
@@ -69,9 +70,9 @@ export default function PlantCard({ plant }) {
           <span className="plant-card__leaf" aria-hidden="true">✿</span>
         </div>
         <p>{isHealthy ? 'Looking lovely. Keep up your care routine.' : 'A little extra attention can make all the difference.'}</p>
-        <button className="plant-card__link" type="button">
+        <Link className="plant-card__link" to={`/care-schedule/${encodeURIComponent(String(plant._id ?? plant.id ?? plant.name))}`}>
           View care schedule <span aria-hidden="true">→</span>
-        </button>
+        </Link>
       </div>
     </article>
   );

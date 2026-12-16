@@ -25,6 +25,9 @@ export default function DashboardLayout({ children }) {
             <NavLink to="/diagnostics" className={({ isActive }) => isActive ? 'main-nav__link is-active' : 'main-nav__link'}>
               Plant check
             </NavLink>
+            <NavLink to="/care-schedule" className={({ isActive }) => isActive ? 'main-nav__link is-active' : 'main-nav__link'}>
+              Care schedule
+            </NavLink>
           </nav>
 
           <Link className="header-cta" to="/diagnostics">
@@ -54,6 +57,7 @@ export default function DashboardLayout({ children }) {
             <span className="site-footer__heading">Explore</span>
             <NavLink to="/" end>My garden</NavLink>
             <NavLink to="/diagnostics">Plant health check</NavLink>
+            <NavLink to="/care-schedule">Care schedules</NavLink>
           </div>
 
           <div className="site-footer__cta">

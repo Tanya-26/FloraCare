@@ -7,6 +7,7 @@ import PlantProvider from './context/PlantContext.jsx';
 import { PlantContext } from './context/PlantContext.js';
 import AddPlantModal from './components/AddPlantModal';
 import monsteraImage from './assets/monstera deliciosa.png';
+import CareSchedule from './components/CareSchedule';
 
 function Inventory() {
   const { state } = useContext(PlantContext);
@@ -99,6 +100,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Inventory />} />
             <Route path="/diagnostics" element={<DiagnosticForm />} />
+            <Route path="/care-schedule" element={<CareSchedule />} />
+            <Route path="/care-schedule/:plantId" element={<CareSchedule />} />
           </Routes>
         </DashboardLayout>
       </BrowserRouter>
